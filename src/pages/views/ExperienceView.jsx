@@ -48,17 +48,6 @@ const projectsListed = [
   },
 ];
 
-// const technologies = [
-//   "/React-icon.png",
-//   "/js-3.png",
-//   "/tailwind-icon.png",
-//   "/css-3.png",
-//   "/html-5.png",
-//   "/nodejs-icon.png",
-//   "/mongoDB-icon.png",
-//   "/firebase-icon.png",
-// ];
-
 export const ExperienceView = () => {
   // const [techIndex, setTechIndex] = useState(0);
 
@@ -70,8 +59,8 @@ export const ExperienceView = () => {
 
   return (
     <motion.article className="experience-view-container h-dvh relative" id="experiences">
-      <section className=" w-full h-full p-10">
-        <div className=" rounded-lg p-5 h-full w-full overflow-auto shadow-lg backdrop-blur-sm">
+      <section className="experience-section-wrapper">
+        <div className="experience-panel">
           {projectsListed.map((projectGroup, idx) => (
             <motion.div
               key={idx}

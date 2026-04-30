@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { ContactMeBlock } from "../layout/components/ContactMeBlock";
 import { motion } from "framer-motion";
 
 const acronyms = [
@@ -198,7 +197,14 @@ export const SideBarRightHome = () => {
       transition={{ duration: 3, ease: "easeInOut" }}
     >
       <div className="side-bar-right-home-content">
-        <img className="me-photo" src="me-photo-holding-2.png" alt=" me" />
+        <img
+          className="me-photo"
+          src="me-photo-holding-2.png"
+          alt=" me"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
         <div className="acronym-container">
           {acronyms[acronymPosition].name.map((item, idx) => (
             <div key={idx} className="acronym-item">
@@ -208,8 +214,6 @@ export const SideBarRightHome = () => {
             </div>
           ))}
         </div>
-
-        <ContactMeBlock />
       </div>
     </motion.aside>
   );

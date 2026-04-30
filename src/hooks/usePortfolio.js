@@ -54,17 +54,11 @@ export const usePortfolio = () => {
   };
 
   const handleOpenMenu = () => {
-    const menuList = document.querySelector(".nav-bar-items-list");
+    setIsMenuOpen((prev) => !prev);
+  };
 
-    if (isMenuOpen) {
-      menuList.style.display = "none";
-      menuList.classList.remove("nav-bar-items-list-active");
-    } else {
-      menuList.style.display = "flex";
-      menuList.classList.add("nav-bar-items-list-active");
-    }
-
-    setIsMenuOpen(!isMenuOpen);
+  const handleCloseMenu = () => {
+    setIsMenuOpen(false);
   };
 
   function setTimeOutFC(ms) {
@@ -218,6 +212,7 @@ export const usePortfolio = () => {
     handleInputChangeChat,
     handleSendMessage,
     handleOpenMenu,
+    handleCloseMenu,
     handleNavToArticle,
     setTimeOutFC,
     chatBot,

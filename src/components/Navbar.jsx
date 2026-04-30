@@ -31,58 +31,75 @@ export const Navbar = () => {
     currentArticleTitle,
     handleNavToArticle,
     handleOpenMenu,
+    handleCloseMenu,
     isMenuOpen,
   } = usePortfolio();
 
-  return (
-    <motion.header
-      className="nav-bar-container"
-      initial={{ opacity: 0, y: -100 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 3 }}
-    >
-      <nav className="nav-bar-content">
-        {/* nav bar items */}
-        <ul className="nav-bar-items-list">
-          {initialValue.map((item) => (
-            <li
-              key={item.name}
-              className={`nav-bar-item hover:bg-gray-800 ${
-                item.name === currentArticleTitle ? "nav-bar-item-active" : ""
-              }`}
-              onClick={() => handleNavToArticle(item.path)}
-            >
-              <span>{item.name}</span>
-            </li>
-          ))}
-        </ul>
+  const handleItemClick = (path) => {
+    handleNavToArticle(path);
+    handleCloseMenu();
+  };
 
-        {/* menu button */}
-        <button
-          onClick={() => handleOpenMenu()}
-          className="menu-button"
-          style={{
-            "&:hover": {
-              color: "#53d5d9",
-              backgroundColor: "#b07b46",
-              transition: "all 0.3s ease-in-out",
-              "&:hover span": {
-                color: "rgb(0, 0, 0)",
-              },
-            },
-          }}
-        >
-          {
-            <span>
-              {isMenuOpen ? (
-                <CloseIcon sx={{ fontSize: 30 }} />
-              ) : (
-                <MenuIcon sx={{ fontSize: 40 }} />
-              )}
-            </span>
-          }
-        </button>
-      </nav>
-    </motion.header>
+  const renderItems = () =>
+    initialValue.map((item) => (
+      <li
+        key={item.name}
+        className={`nav-bar-item ${
+          item.name === currentArticleTitle ? "nav-bar-item-active" : ""
+        }`}
+        onClick={() => handleItemClick(item.path)}
+      >
+        <span>{item.name}</span>
+      </li>
+    ));
+
+  return (
+    <>
+      {/* Desktop pill nav */}
+      <motion.header
+        className="nav-bar-container"
+        initial={{ opacity: 0, y: -100 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 3 }}
+      >
+        <nav className="nav-bar-content">
+          <ul className="nav-bar-items-list">{renderItems()}</ul>
+        </nav>
+      </motion.header>
+
+      {/* Mobile burger button (rendered outside motion.header to keep position:fixed reliable) */}
+      <button
+        type="button"
+        onClick={handleOpenMenu}
+        className="menu-button"
+        aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isMenuOpen}
+      >
+        <span>
+          {isMenuOpen ? (
+            <CloseIcon sx={{ fontSize: 28 }} />
+          ) : (
+            <MenuIcon sx={{ fontSize: 30 }} />
+          )}
+        </span>
+      </button>
+
+      {/* Mobile backdrop */}
+      {isMenuOpen && (
+        <div
+          className="nav-mobile-backdrop"
+          onClick={handleCloseMenu}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Mobile drawer */}
+      <aside
+        className={`nav-mobile-drawer ${isMenuOpen ? "is-open" : ""}`}
+        aria-hidden={!isMenuOpen}
+      >
+        <ul className="nav-mobile-items">{renderItems()}</ul>
+      </aside>
+    </>
   );
 };

@@ -5,6 +5,7 @@ import { PortfolioApp } from "./portfolioApp";
 import { Provider } from "react-redux";
 import { store } from "./redux/store";
 import { AppPortfolioContext } from "./context/ContextApp";
+import "./styles/modern.css";
 import "./index.css";
 
 

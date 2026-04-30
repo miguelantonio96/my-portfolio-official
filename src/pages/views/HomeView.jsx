@@ -66,7 +66,11 @@ export const HomeView = () => {
             keyboard={{ enabled: true }}
             navigation
             pagination={{ clickable: true, dynamicBullets: true }}
-            autoplay={{ delay: 4500, disableOnInteraction: false }}
+            autoplay={{
+              delay: 4500,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
             loop
             centeredSlides
             onSlideChange={handleSlideChange}
@@ -97,6 +101,8 @@ export const HomeView = () => {
                         className="skill-block-icon"
                         src={skill.icon}
                         alt={skill.name}
+                        loading="lazy"
+                        decoding="async"
                       />
                       <h3 className="skill-block-name">{skill.name}</h3>
                     </div>

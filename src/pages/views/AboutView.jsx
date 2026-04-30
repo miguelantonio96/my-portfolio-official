@@ -33,7 +33,7 @@ export const AboutView = () => {
               attractive and functional digital experiences. I specialize in
               React, JavaScript, and modern design.
             </p>
-            <blockquote style={{ border: '1px solid #333', padding: '1rem', borderRadius: '0.5rem', fontStyle: 'italic', textAlign: 'center', margin: '1.5rem 0' }}>
+            <blockquote className="about-quote">
               “My vision is to create digital experiences that merge creativity
               and functionality, making technology more intuitive, accessible,
               and inspiring for everyone.”

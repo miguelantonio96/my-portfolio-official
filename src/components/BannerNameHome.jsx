@@ -18,14 +18,16 @@ export const BannerNameHome = () => {
         exit={{ opacity: 0 }}
         transition={{ duration: 2.5, delay: 0.8 }}
       ></motion.div>
-      <div>
+      <div className="name-text-container">
         <span className="name-text-content first-name-text">Miguel</span>
         <span className="name-text-content second-name-text">Casado</span>
       </div>
 
-      <div className="name-text-container-2 relative">
-        <span className="name-text-content second-name-text ">Front-</span>
-        <span className="name-text-content first-name-text rotate-340 absolute top-8 left-45 text-nowrap">End Dev</span>
+      <div className="name-text-container-2">
+        <span className="name-text-content second-name-text">Front-</span>
+        <span className="name-text-content first-name-text name-text-rotated">
+          End Dev
+        </span>
       </div>
     </section>
   );

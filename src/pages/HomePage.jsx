@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Navbar } from "../components";
 import { usePortfolio } from "../hooks/usePortfolio";
 import {
@@ -8,57 +9,61 @@ import {
   ProjectsView,
 } from "./views";
 
+const sectionIdToNavTitle = {
+  home: "Home",
+  about: "About",
+  certifications: "Certifications",
+  experiences: "Experiences",
+  projects: "Projects",
+};
+
 export const HomePage = () => {
   const { handleCurrentArticleTitle } = usePortfolio();
-  const getCurrentSectionId = () => {
-    const sections = document.querySelectorAll("article");
-    let currentSectionId = null;
 
-    sections.forEach((section) => {
-      const rect = section.getBoundingClientRect();
-      if (
-        rect.top <= window.innerHeight / 2 &&
-        rect.bottom >= window.innerHeight / 2
-      ) {
-        currentSectionId = section.id;
+  useEffect(() => {
+    const sectionIds = Object.keys(sectionIdToNavTitle);
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (sections.length === 0) return;
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (initialHash && sectionIdToNavTitle[initialHash]) {
+      const target = document.getElementById(initialHash);
+      if (target) target.scrollIntoView({ behavior: "auto" });
+    }
+
+    let activeId = null;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length === 0) return;
+
+        const id = visible[0].target.id;
+        if (id !== activeId) {
+          activeId = id;
+          handleCurrentArticleTitle(sectionIdToNavTitle[id]);
+          const newHash = `#${id}`;
+          if (window.location.hash !== newHash) {
+            window.history.replaceState(null, "", newHash);
+          }
+        }
+      },
+      {
+        rootMargin: "-40% 0px -40% 0px",
+        threshold: [0, 0.25, 0.5, 0.75, 1],
       }
-    });
+    );
 
-    return currentSectionId;
-  };
+    sections.forEach((section) => observer.observe(section));
 
-  window.addEventListener("load", () => {
-    const header = document.querySelectorAll(".nav-bar-item");
-    const currentSectionId = getCurrentSectionId();
-    if (currentSectionId) {
-      handleCurrentArticleTitle(
-        currentSectionId.charAt(0).toUpperCase() + currentSectionId.slice(1)
-      );
-    }
-
-    header.forEach((item) => item.classList.remove("nav-bar-item-bg-color"));
-  });
-
-  let lastSectionId = null;
-
-  window.addEventListener("scroll", () => {
-    const currentSectionId = getCurrentSectionId();
-    const scrollY = window.scrollY;
-    const header = document.querySelectorAll(".nav-bar-item");
-
-    if (currentSectionId !== lastSectionId) {
-      handleCurrentArticleTitle(
-        currentSectionId.charAt(0).toUpperCase() + currentSectionId.slice(1)
-      );
-      lastSectionId = currentSectionId;
-    }
-
-    if (scrollY > 0) {
-      header.forEach((item) => item.classList.add("nav-bar-item-bg-color"));
-    } else {
-      header.forEach((item) => item.classList.remove("nav-bar-item-bg-color"));
-    }
-  });
+    return () => observer.disconnect();
+  }, [handleCurrentArticleTitle]);
 
   return (
     <div className="w-full h-screen flex flex-col items-center justify-start">
